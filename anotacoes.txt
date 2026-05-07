@@ -1,0 +1,24 @@
+Target: No Home Credit, TARGET = 1 significa que o cliente teve dificuldade de pagamento — 
+especificamente, atrasou mais de 90 dias em algum momento do contrato. Você acertou a essência. 
+Em termos de negócio: 1 = default, 0 = pagou bem. 
+O modelo vai aprender a prever a probabilidade de alguém ser "1" antes de conceder o crédito.
+
+
+
+Leakage: Leakage é quando uma feature carrega informação que não estaria disponível no momento da decisão. A pergunta que você sempre faz para cada coluna é:
+"No momento em que o banco está analisando a solicitação, esse dado já existe?"
+No Home Credit, as colunas mais suspeitas são DEF_30_CNT_SOCIAL_CIRCLE e DEF_60_CNT_SOCIAL_CIRCLE porque contam defaults do círculo social do cliente — 
+e dependendo de como foram geradas, podem usar o mesmo período de observação do target. 
+Na prática desse dataset específico elas são mantidas por serem de bureau, 
+mas o raciocínio de questionar é o correto. 
+Você vai ver isso com mais clareza quando o dataset real do tech challenge chegar — 
+lá o enunciado já avisa que tem leakage explícito.
+
+
+Fontes de dados — o mapa mental
+Você estava certo que poderia ser qualquer sistema. O exercício é usar o nome da coluna como pista. 
+Vou te dar o mapa de uma vez:
+Grupo de colunas Fonte provávelAMT_CREDIT, AMT_INCOME_TOTAL, NAME_CONTRACT_TYPEFormulário de solicitação — o cliente preencheuDAYS_BIRTH, CODE_GENDER, FLAG_OWN_CARCadastro interno — CRM ou core bancárioEXT_SOURCE_1, EXT_SOURCE_2, EXT_SOURCE_3Bureau de crédito externo — Serasa, SPC equivalenteAMT_REQ_CREDIT_BUREAU_*Bureau — quantas consultas ao CPF foram feitasAPARTMENTS_AVG, LIVINGAREA_AVG, YEARS_BUILD_AVGBase de dados de imóveis — cartório ou avaliaçãoFLAG_DOCUMENT_*Sistema de onboarding — quais documentos foram entreguesDAYS_EMPLOYED, OCCUPATION_TYPEFormulário + validação com fontes externas
+
+
+8% de default

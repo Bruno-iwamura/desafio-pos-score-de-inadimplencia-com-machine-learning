@@ -1,0 +1,37 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Dados — nunca versionar CSVs com dados sensíveis
+data/raw/
+data/processed/
+*.csv
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Modelos serializados — podem ser grandes
+*.joblib
+*.pkl
+*.model
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs e cache
+*.log
+*.cache
+.optuna/
+
+# OS
+.DS_Store
+Thumbs.db
